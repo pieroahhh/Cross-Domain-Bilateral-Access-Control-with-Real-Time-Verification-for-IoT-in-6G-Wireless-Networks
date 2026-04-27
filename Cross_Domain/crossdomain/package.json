@@ -1,0 +1,13 @@
+{
+  "name": "crossdomain-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "benchmark:blockchain": "node blockchain_benchmark.js"
+  },
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.30"
+  }
+}

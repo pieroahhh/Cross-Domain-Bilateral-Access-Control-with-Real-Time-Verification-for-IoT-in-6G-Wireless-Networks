@@ -1,0 +1,4 @@
+cryptography
+matplotlib
+pqcrypto
+py_ecc

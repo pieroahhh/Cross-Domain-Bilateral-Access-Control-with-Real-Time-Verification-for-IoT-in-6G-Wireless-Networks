@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies
+node_modules/
+
+# Local matplotlib/cache folders
+.mplconfig/
+.cache/
+
+# Packaged archives and generated backup bundles
+*.zip
+*.tar
+*.tar.gz
+
+# Generated benchmark/demo outputs
+benchmark_results/
+**/benchmark_results/
+demo/demo_result/
+final_runs/
+**/final_runs/
+smoke_test_results/
+**/smoke_test_results/
+**/plots/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Codex marker
+.codex
+**/.codex
