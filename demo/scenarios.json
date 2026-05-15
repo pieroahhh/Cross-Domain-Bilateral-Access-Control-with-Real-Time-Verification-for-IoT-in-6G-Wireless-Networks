@@ -1,0 +1,158 @@
+{
+  "roles": {
+    "authorized_researcher": {
+      "label": "Authorized Researcher",
+      "specialty": "research"
+    },
+    "cardiology_specialist": {
+      "label": "Cardiology Specialist",
+      "specialty": "cardiology"
+    },
+    "emergency_physician": {
+      "label": "Emergency Physician",
+      "specialty": "emergency"
+    },
+    "visiting_consultant": {
+      "label": "Visiting Consultant",
+      "specialty": "general"
+    }
+  },
+  "domain_options": [
+    "Hospital_B",
+    "Research_Center_B",
+    "University_Medical_Network"
+  ],
+  "patient_cases": {
+    "cardiology": {
+      "patient_name": "Anan K.",
+      "patient_id": "PT-6G-001",
+      "age": 67,
+      "gender": "Male",
+      "domain": "Hospital_A",
+      "device_id": "ECG-EDGE-7742",
+      "ward": "Cardiac ICU",
+      "diagnosis": "Atrial fibrillation with unstable heart rhythm episodes",
+      "allergies": [
+        "Penicillin"
+      ],
+      "medications": [
+        "Amiodarone",
+        "Apixaban"
+      ],
+      "vitals": {
+        "heart_rate_bpm": 136,
+        "spo2_percent": 95,
+        "blood_pressure_mmHg": "148/92",
+        "temperature_c": 37.2
+      },
+      "record_summary": "Continuous ECG abnormality pattern detected by bedside sensor.",
+      "required_specialty": "cardiology",
+      "allowed_requester_domains": [
+        "Hospital_B",
+        "University_Medical_Network"
+      ],
+      "allowed_requester_roles": [
+        "cardiology_specialist"
+      ]
+    },
+    "diabetes": {
+      "patient_name": "Suda P.",
+      "patient_id": "PT-6G-002",
+      "age": 54,
+      "gender": "Female",
+      "domain": "Hospital_A",
+      "device_id": "GLUCOSE-EDGE-1183",
+      "ward": "Endocrine Ward",
+      "diagnosis": "Type 2 diabetes with repeated nocturnal hypoglycemia",
+      "allergies": [
+        "None reported"
+      ],
+      "medications": [
+        "Metformin",
+        "Insulin glargine"
+      ],
+      "vitals": {
+        "glucose_mg_dl": 58,
+        "heart_rate_bpm": 88,
+        "blood_pressure_mmHg": "124/78",
+        "temperature_c": 36.7
+      },
+      "record_summary": "Glucose monitor flagged low reading requiring external specialist review.",
+      "required_specialty": "endocrinology",
+      "allowed_requester_domains": [
+        "Hospital_B",
+        "Research_Center_B"
+      ],
+      "allowed_requester_roles": [
+        "authorized_researcher",
+        "visiting_consultant"
+      ]
+    },
+    "stroke": {
+      "patient_name": "Niran T.",
+      "patient_id": "PT-6G-003",
+      "age": 73,
+      "gender": "Male",
+      "domain": "Hospital_A",
+      "device_id": "NEURO-EDGE-9420",
+      "ward": "Emergency Stroke Unit",
+      "diagnosis": "Suspected acute ischemic stroke under remote neurology review",
+      "allergies": [
+        "Aspirin sensitivity"
+      ],
+      "medications": [
+        "Atorvastatin"
+      ],
+      "vitals": {
+        "heart_rate_bpm": 102,
+        "spo2_percent": 97,
+        "blood_pressure_mmHg": "172/101",
+        "temperature_c": 36.8
+      },
+      "record_summary": "Emergency telemetry and assessment notes forwarded for cross-domain consultation.",
+      "required_specialty": "neurology",
+      "allowed_requester_domains": [
+        "Hospital_B",
+        "University_Medical_Network"
+      ],
+      "allowed_requester_roles": [
+        "emergency_physician",
+        "visiting_consultant"
+      ]
+    }
+  },
+  "requester_profiles": {
+    "cardiology_allowed": {
+      "label": "Authorized AR: Cardiology Specialist",
+      "requester_name": "Dr. Kanya Remote",
+      "requester_domain": "University_Medical_Network",
+      "requester_role": "cardiology_specialist",
+      "expected_outcome": "allow",
+      "recommended_case": "cardiology"
+    },
+    "research_denied": {
+      "label": "Unauthorized AR: Research Visitor",
+      "requester_name": "Mali Research Guest",
+      "requester_domain": "Research_Center_B",
+      "requester_role": "visiting_consultant",
+      "expected_outcome": "deny",
+      "recommended_case": "cardiology"
+    },
+    "emergency_allowed": {
+      "label": "Authorized AR: Emergency Physician",
+      "requester_name": "Dr. Arun Trauma",
+      "requester_domain": "Hospital_B",
+      "requester_role": "emergency_physician",
+      "expected_outcome": "allow",
+      "recommended_case": "stroke"
+    },
+    "research_allowed": {
+      "label": "Authorized AR: Data Researcher",
+      "requester_name": "Nida Research Lead",
+      "requester_domain": "Research_Center_B",
+      "requester_role": "authorized_researcher",
+      "expected_outcome": "allow",
+      "recommended_case": "diabetes"
+    }
+  }
+}

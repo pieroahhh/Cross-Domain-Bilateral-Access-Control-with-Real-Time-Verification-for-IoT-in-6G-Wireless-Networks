@@ -27,7 +27,8 @@ BACKEND = get_backend()
 class OurScheme_Encrypt:
     """
     Device-side encryption cost:
-      T_sym    : xChaCha20-Poly1305 (or AES-GCM fallback) on payload
+      T_sym    : XSalsa20-Poly1305 via PyNaCl SecretBox (or AES-GCM fallback)
+                 on payload
       T_KDF    : HKDF key derivation
       T_ZKP*   : Single-protocol ZKP primitive from the active backend
       + TEE call: wrap DEK, ship to edge TEE for ABE encryption

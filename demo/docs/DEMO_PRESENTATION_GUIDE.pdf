@@ -1,0 +1,564 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2105 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(DEMO V3 PRESENTATION GUIDE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(PURPOSE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This guide explains how to use `Demo_v.3` and how to present it clearly to a professor or) Tj
+0 -14 Td
+(committee.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The main message is:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> This is a research prototype that uses real cryptography, real database persistence, and a) Tj
+0 -14 Td
+(local blockchain audit path, while simulating the paper's main Domain A to Domain B) Tj
+0 -14 Td
+(workflow.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHAT THE DEMO SHOWS) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The demo models a healthcare cross-domain sharing scenario.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `Domain A`) Tj
+0 -14 Td
+(  local hospital, data owner side, IoT device side, and edge authorization side) Tj
+0 -14 Td
+(- `Domain B`) Tj
+0 -14 Td
+(  external requester side and receiver side) Tj
+0 -14 Td
+(- `Bridge`) Tj
+0 -14 Td
+(  cross-domain transfer boundary with audit evidence and PRE-like key wrapping) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The demo shows:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. patient telemetry is prepared in `Domain A`) Tj
+0 -14 Td
+(2. the payload is encrypted with real AES-GCM) Tj
+0 -14 Td
+(3. the request metadata is signed and verified with real ECDSA) Tj
+0 -14 Td
+(4. the edge makes an allow or deny decision using simplified policy logic) Tj
+0 -14 Td
+(5. if allowed, the data key is wrapped for the remote receiver using ECDH + HKDF + AES-GCM) Tj
+0 -14 Td
+(6. if allowed, `Domain B` unwraps the key and decrypts locally) Tj
+0 -14 Td
+(7. the run is stored in SQLite and audited through a local Ganache + Solidity path) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHAT IS REAL) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- AES-GCM payload encryption) Tj
+0 -14 Td
+(- ECDSA signing and verification) Tj
+0 -14 Td
+(- ECDH key agreement) Tj
+0 -14 Td
+(- HKDF key derivation) Tj
+0 -14 Td
+(- AES-GCM receiver-bound key wrapping) Tj
+0 -14 Td
+(- receiver-side decryption) Tj
+0 -14 Td
+(- SQLite persistence) Tj
+0 -14 Td
+(- local Ganache / Solidity audit execution) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1629 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(- stored artifacts and hashes) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHAT IS SIMULATED OR SIMPLIFIED) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- patient identity and requester identity are simulated) Tj
+0 -14 Td
+(- policy logic is simplified rather than full SSI / VC / ZKP verification) Tj
+0 -14 Td
+(- the TEE is represented as a protected boundary snapshot, not real SGX / TrustZone) Tj
+0 -14 Td
+(- the cross-domain step is PRE-like key wrapping, not a full formal PRE implementation) Tj
+0 -14 Td
+(- the integrity proof is represented by a Merkle root over artifacts, not full proof-) Tj
+0 -14 Td
+(  carrying retrieval) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(HOW TO RUN THE DEMO) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(From the repository root:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(python3 Demo_v.3/patient_demo_server.py) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Then open:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(http://127.0.0.1:8030) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(RECOMMENDED LIVE DEMO FLOW) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(RUN 1: AUTHORIZED CASE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Use:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `Requester preset`: `Authorized AR: Cardiology Specialist`) Tj
+0 -14 Td
+(- `Patient case`: `cardiology`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Expected outcome:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- authorization decision `allow`) Tj
+0 -14 Td
+(- cross-domain transform `success`) Tj
+0 -14 Td
+(- receiver decryption `success`) Tj
+0 -14 Td
+(- output matches input `True`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(RUN 2: UNAUTHORIZED CASE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1641 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(Use:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `Requester preset`: `Unauthorized AR: Research Visitor`) Tj
+0 -14 Td
+(- `Patient case`: `cardiology`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Expected outcome:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- authorization decision `deny`) Tj
+0 -14 Td
+(- cross-domain transform `denied`) Tj
+0 -14 Td
+(- receiver decryption `skipped`) Tj
+0 -14 Td
+(- output matches input `False`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(SUGGESTED SPEAKING SCRIPT) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(OPENING) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(You can say:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> This demo is not claiming to implement every subsystem from the paper. Instead, it) Tj
+0 -14 Td
+(simulates the paper's main workflow while keeping the core cryptographic and audit path) Tj
+0 -14 Td
+(real.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(PAGE 1: HOME PAGE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Explain:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the form represents a `Domain B` requester asking for data from `Domain A`) Tj
+0 -14 Td
+(- requester presets let us trigger both allowed and denied flows quickly) Tj
+0 -14 Td
+(- the recent-runs table shows route, requester, decision, result, and blockchain status) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(PAGE 2: RUN SUMMARY) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Explain the top summary:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- patient case) Tj
+0 -14 Td
+(- Domain A and Domain B) Tj
+0 -14 Td
+(- requester) Tj
+0 -14 Td
+(- match result) Tj
+0 -14 Td
+(- blockchain status) Tj
+0 -14 Td
+(- input and recovered hashes) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Then explain:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `Domain overview`) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2096 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(  maps the actors and responsibilities) Tj
+0 -14 Td
+(- `Main workflow story`) Tj
+0 -14 Td
+(  shows the bilateral flow in a presentation-friendly order) Tj
+0 -14 Td
+(- `Process timeline`) Tj
+0 -14 Td
+(  shows the real step-by-step evidence and timings) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(PERSISTENCE SECTION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Explain that the demo stores:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- high-level run row) Tj
+0 -14 Td
+(- patient snapshot) Tj
+0 -14 Td
+(- request context) Tj
+0 -14 Td
+(- policy snapshot) Tj
+0 -14 Td
+(- lifecycle events) Tj
+0 -14 Td
+(- integrity snapshot) Tj
+0 -14 Td
+(- TEE boundary snapshot) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(INTEGRITY EXPLANATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(You can say:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> To get closer to the paper's integrity story, the demo computes a Merkle root over stored) Tj
+0 -14 Td
+(artifacts and records it in the database and audit record. This is still a simplified) Tj
+0 -14 Td
+(version, but it makes integrity anchoring visible and explainable.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(TEE EXPLANATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(You can say:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> We do not claim real hardware TEE execution here. Instead, the demo makes the protected) Tj
+0 -14 Td
+(edge boundary explicit by recording which operations are conceptually handled inside the MEC) Tj
+0 -14 Td
+(/ TEE layer.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(SIMULATION EXPLANATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(If your professor asks how the simulated part is done, say:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> For each heavy paper component, we keep its workflow purpose but replace the) Tj
+0 -14 Td
+(implementation mechanism with a smaller stand-in. For example, SSI / VC / ZKP is represented) Tj
+0 -14 Td
+(by structured requester attributes and policy checks, TEE is represented by a protected-edge) Tj
+0 -14 Td
+(boundary snapshot, PRE is represented by receiver-bound key wrapping, and integrity proof is) Tj
+0 -14 Td
+(represented by a Merkle root over stored artifacts.) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2038 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(BEST HIGH-LEVEL EXPLANATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(If you need a short explanation:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> Domain B submits a request, Domain A encrypts and evaluates policy, the bridge records) Tj
+0 -14 Td
+(evidence and prepares receiver-bound key material if approved, and Domain B decrypts locally) Tj
+0 -14 Td
+(only when authorization succeeds.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(QUESTIONS YOU MAY GET) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(IS THIS A FULL IMPLEMENTATION OF THE PAPER?) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Answer:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> No. It is a prototype aligned to the main workflow of the paper. The real cryptography,) Tj
+0 -14 Td
+(database persistence, and local blockchain audit are implemented, while SSI / VC / ZKP,) Tj
+0 -14 Td
+(hardware TEE, and full PRE remain simplified or simulated.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHY IS THE TEE SIMULATED?) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Answer:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> The goal of this prototype is to show workflow logic and security boundaries clearly) Tj
+0 -14 Td
+(without requiring enclave deployment complexity. So the demo records the TEE boundary) Tj
+0 -14 Td
+(explicitly and keeps the crypto path real.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHY USE PRE-LIKE KEY WRAPPING?) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Answer:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> It preserves the main operational idea of receiver-bound cross-domain transformation while) Tj
+0 -14 Td
+(staying reproducible inside the prototype.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(FINAL THESIS-FRIENDLY SUMMARY) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> The demo provides a credible end-to-end prototype of cross-domain bilateral access control) Tj
+0 -14 Td
+(using real payload protection, real authorization evidence, database-backed persistence, and) Tj
+0 -14 Td
+(local blockchain-backed audit, while clearly labeling the parts that remain simulated or) Tj
+0 -14 Td
+(simplified relative to the full paper design.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Type /Pages /Count 5 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R] >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 12 0 R >>
+endobj
+14 0 obj
+<< /Title (DEMO_PRESENTATION_GUIDE.pdf) /Producer (OpenAI Codex PDF Writer) >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002236 00000 n 
+0000002363 00000 n 
+0000004044 00000 n 
+0000004171 00000 n 
+0000005864 00000 n 
+0000005991 00000 n 
+0000008139 00000 n 
+0000008266 00000 n 
+0000010357 00000 n 
+0000010486 00000 n 
+0000010569 00000 n 
+0000010620 00000 n 
+trailer
+<< /Size 15 /Root 13 0 R /Info 14 0 R >>
+startxref
+10715
+%%EOF

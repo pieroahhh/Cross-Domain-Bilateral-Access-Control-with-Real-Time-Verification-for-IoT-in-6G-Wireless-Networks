@@ -180,9 +180,10 @@ def print_system_info(title):
     print("=" * 90)
 
 
-def save_results(results, phase_name):
+def save_results(results, phase_name, results_dir=None):
     """Save results to timestamped CSV."""
-    RESULTS_DIR.mkdir(exist_ok=True)
+    output_dir = Path(results_dir) if results_dir is not None else RESULTS_DIR
+    output_dir.mkdir(exist_ok=True)
     operation_sources = getattr(BENCHMARK_BACKEND, "operation_sources", {})
     fallback_summary = BENCHMARK_BACKEND.fallback_summary()
     enriched_results = []
@@ -198,7 +199,7 @@ def save_results(results, phase_name):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     machine = platform.machine().replace(" ", "_")
     filename = f"benchmark_{phase_name}_{machine}_{timestamp}.csv"
-    output_path = RESULTS_DIR / filename
+    output_path = output_dir / filename
     with output_path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=enriched_results[0].keys())
         writer.writeheader()

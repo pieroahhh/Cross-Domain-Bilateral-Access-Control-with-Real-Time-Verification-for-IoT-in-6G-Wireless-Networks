@@ -22,6 +22,10 @@ node_modules/
 benchmark_results/
 **/benchmark_results/
 demo/demo_result/
+demo/results/
+demo/demo_v3.db
+Demo_v.3/results/
+Demo_v.3/demo_v3.db
 final_runs/
 **/final_runs/
 smoke_test_results/

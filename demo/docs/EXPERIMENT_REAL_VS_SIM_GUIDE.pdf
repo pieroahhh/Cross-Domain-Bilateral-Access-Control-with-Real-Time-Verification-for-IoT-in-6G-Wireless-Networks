@@ -1,0 +1,758 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2032 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(EXPERIMENT REAL VS SIMULATED GUIDE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(PURPOSE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This guide explains how the experiment and demo were conducted, which parts are real, which) Tj
+0 -14 Td
+(parts are simulated, and how the current prototype maps to the larger paper.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(OVERALL METHOD) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The project uses a mixed evaluation approach:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- real cryptographic execution for the core payload and authorization flow) Tj
+0 -14 Td
+(- real local persistence and local blockchain audit in `Demo_v.3`) Tj
+0 -14 Td
+(- measured primitive-based or proxy-based modeling for the larger benchmark architecture) Tj
+0 -14 Td
+(- explicit labeling of simplified or simulated parts) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This means the project is neither fully simulated nor fully production-deployed. It is a) Tj
+0 -14 Td
+(research prototype with real building blocks and controlled simplifications.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(MAIN REPOSITORY STRUCTURE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `demo/`) Tj
+0 -14 Td
+(  functional crypto workflow) Tj
+0 -14 Td
+(- `Demo_v.3/`) Tj
+0 -14 Td
+(  stronger end-to-end prototype with UI, database, and blockchain audit) Tj
+0 -14 Td
+(- `IoT/iot_benchmark_v.4.2_raspi/`) Tj
+0 -14 Td
+(  device-side benchmark) Tj
+0 -14 Td
+(- `Edge_Server/auth_dashboard\(1\)/`) Tj
+0 -14 Td
+(  edge authentication benchmark) Tj
+0 -14 Td
+(- `Cross_Domain/crossdomain/`) Tj
+0 -14 Td
+(  cross-domain and blockchain benchmark) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHAT IS REAL) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. REAL CRYPTOGRAPHY) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The implemented crypto path uses real libraries and real runtime execution:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- ECC key generation on `SECP256R1`) Tj
+0 -14 Td
+(- ECDSA signing and verification) Tj
+0 -14 Td
+(- AES-GCM encryption and decryption) Tj
+0 -14 Td
+(- ECDH shared-secret derivation) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1718 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(- HKDF key derivation) Tj
+0 -14 Td
+(- AES-GCM key wrapping for the receiver) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(In `Demo_v.3`, this means:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. patient data is serialized) Tj
+0 -14 Td
+(2. the payload is encrypted with AES-GCM) Tj
+0 -14 Td
+(3. request metadata is signed with ECDSA) Tj
+0 -14 Td
+(4. the edge verifies and signs an authorization decision) Tj
+0 -14 Td
+(5. the receiver-bound wrapped key package is generated) Tj
+0 -14 Td
+(6. the receiver decrypts locally if authorized) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(2. REAL LOCAL PERSISTENCE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype stores run evidence in SQLite:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- `runs`) Tj
+0 -14 Td
+(- `phase_events`) Tj
+0 -14 Td
+(- `artifacts`) Tj
+0 -14 Td
+(- `patient_snapshots`) Tj
+0 -14 Td
+(- `request_contexts`) Tj
+0 -14 Td
+(- `policy_snapshots`) Tj
+0 -14 Td
+(- `lifecycle_events`) Tj
+0 -14 Td
+(- `integrity_snapshots`) Tj
+0 -14 Td
+(- `tee_snapshots`) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This makes the demo inspectable and reproducible rather than only in-memory.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(3. REAL LOCAL BLOCKCHAIN AUDIT) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype uses a local Ganache + Solidity path to record:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- policy storage) Tj
+0 -14 Td
+(- authorization storage) Tj
+0 -14 Td
+(- per-phase audit logging) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This is a real local blockchain execution path, not a public deployment.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(4. REAL DENIED AND ALLOWED POLICY FLOWS) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The demo now produces both:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- allowed runs) Tj
+0 -14 Td
+(- denied runs) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1912 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(Unauthorized requesters do not receive wrapped key material, and the receiver-side) Tj
+0 -14 Td
+(decryption step is skipped.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHAT IS SIMULATED OR SIMPLIFIED) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. SSI / VC / ZKP) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The paper describes requester-side privacy-preserving authentication using SSI, Verifiable) Tj
+0 -14 Td
+(Credentials, and zero-knowledge proofs.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype does not fully implement that stack.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead, it uses:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- requester name) Tj
+0 -14 Td
+(- requester domain) Tj
+0 -14 Td
+(- requester role) Tj
+0 -14 Td
+(- case-driven policy rules) Tj
+0 -14 Td
+(- explicit allow or deny reasoning) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the demo simulates the authorization semantics, not the full credential infrastructure.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(2. TEE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The paper places sensitive edge operations inside a MEC-based TEE.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype does not use hardware SGX, TrustZone, or another deployed enclave.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead, it:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- marks the edge boundary explicitly) Tj
+0 -14 Td
+(- records a `tee_snapshot`) Tj
+0 -14 Td
+(- documents protected operations, inputs, and outputs) Tj
+0 -14 Td
+(- treats plaintext exposure as disallowed in the model) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So this is a simulated TEE boundary with real supporting crypto, not hardware attestation.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(3. PRE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The paper uses a proxy-assisted delegation or PRE-style transformation.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype does not implement a full formal PRE construction.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead, it uses a PRE-like operational substitute:) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2146 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+() Tj
+0 -14 Td
+(1. verify authorization) Tj
+0 -14 Td
+(2. derive receiver-bound shared material with ECDH) Tj
+0 -14 Td
+(3. derive a wrapping key with HKDF) Tj
+0 -14 Td
+(4. wrap the AES data key with AES-GCM) Tj
+0 -14 Td
+(5. let the receiver unwrap locally) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This preserves the main workflow idea while remaining practical for the prototype.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(4. INTEGRITY AND COMPLETENESS) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The paper discusses Merkle-tree-based verification and blockchain anchoring.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The prototype adds:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- artifact hashes) Tj
+0 -14 Td
+(- a Merkle root over stored artifacts) Tj
+0 -14 Td
+(- local blockchain anchoring of policy and authorization data) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This is closer to the paper than a plain file dump, but it is still not a full proof-) Tj
+0 -14 Td
+(carrying retrieval system.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(HOW WE DO THE SIMULATED PARTS) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The simulation approach is not random substitution. For each paper component that is too) Tj
+0 -14 Td
+(heavy to fully deploy in this prototype, we keep its workflow purpose and security role,) Tj
+0 -14 Td
+(then replace it with a smaller stand-in that we can explain clearly.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. IDENTITY SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead of full SSI, VC, and ZKP:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the requester is represented by name, domain, role, and implied specialty) Tj
+0 -14 Td
+(- these values are carried in the request context) Tj
+0 -14 Td
+(- the edge checks them against case policy) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the meaning of attribute-based authorization, even though it) Tj
+0 -14 Td
+(does not deploy a full decentralized credential system.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(2. POLICY SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead of full proof-based policy satisfaction:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the demo builds a structured policy with allowed domains, allowed roles, and required) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2124 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(  specialty) Tj
+0 -14 Td
+(- the edge evaluates those fields directly) Tj
+0 -14 Td
+(- the system stores the exact denial reasons) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the allow or deny decision logic in a simpler form.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(3. TEE SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead of real SGX or TrustZone execution:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the demo defines a conceptual protected-edge boundary) Tj
+0 -14 Td
+(- the `tee_snapshot` records what is treated as protected input, protected operation, and) Tj
+0 -14 Td
+(  protected output) Tj
+0 -14 Td
+(- plaintext exposure is modeled as disallowed) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the architectural role of the TEE, even though the enclave) Tj
+0 -14 Td
+(itself is not hardware-backed.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(4. PRE SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead of a full formal proxy re-encryption construction:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the edge verifies authorization) Tj
+0 -14 Td
+(- the edge derives receiver-bound shared material using ECDH) Tj
+0 -14 Td
+(- the edge derives a wrap key with HKDF) Tj
+0 -14 Td
+(- the AES data key is wrapped with AES-GCM for the receiver) Tj
+0 -14 Td
+(- the receiver unwraps locally) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the paper's main cross-domain idea: the receiver can decrypt) Tj
+0 -14 Td
+(only when the transfer step prepares receiver-specific protected key material.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(5. INTEGRITY SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Instead of a full proof-carrying retrieval protocol:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- each artifact is hashed) Tj
+0 -14 Td
+(- a Merkle root is computed over the artifact set) Tj
+0 -14 Td
+(- the result is stored in the database and included in the audit trail) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the visible integrity-anchor concept from the paper in a smaller) Tj
+0 -14 Td
+(and more demo-friendly form.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(6. DOMAIN SIMULATION) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2165 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(Instead of deploying separate systems for each administrative domain:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- one prototype server presents Domain A, bridge, and Domain B views) Tj
+0 -14 Td
+(- the lifecycle states make the cross-domain transitions explicit) Tj
+0 -14 Td
+(- the UI still walks through request, decision, transfer, and access as distinct stages) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(So the simulation preserves the paper's two-domain workflow even though the infrastructure) Tj
+0 -14 Td
+(is consolidated for demonstration.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(HOW THE EXPERIMENT WAS CONDUCTED) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(FUNCTIONAL DEMO PATH) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(For the demo:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. choose a patient case) Tj
+0 -14 Td
+(2. choose an external requester profile) Tj
+0 -14 Td
+(3. generate keys) Tj
+0 -14 Td
+(4. encrypt payload) Tj
+0 -14 Td
+(5. verify and authorize or deny at the edge) Tj
+0 -14 Td
+(6. if allowed, wrap key material for the receiver) Tj
+0 -14 Td
+(7. if allowed, decrypt at the receiver) Tj
+0 -14 Td
+(8. store artifacts, snapshots, lifecycle, integrity, and TEE-boundary records) Tj
+0 -14 Td
+(9. write blockchain audit data through the local Ganache path) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(BENCHMARK PATH) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(For the broader experiment:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- some primitives are measured directly) Tj
+0 -14 Td
+(- some higher-level scheme components are represented by controlled proxies) Tj
+0 -14 Td
+(- the prototype explicitly distinguishes between real measurements and approximated) Tj
+0 -14 Td
+(  components) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This is why the repository is best described as:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> a mixed real-and-simulated research prototype) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(HOW TO EXPLAIN THE REAL VS SIMULATED SPLIT) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Use this statement:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> The prototype keeps the core cryptographic data path, persistence layer, and local) Tj
+0 -14 Td
+(blockchain audit real. Components such as SSI / VC / ZKP, hardware TEE, and full PRE are) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 1750 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 744 Tm
+(represented through simplified logic or proxy-modeled boundaries so the main workflow can be) Tj
+0 -14 Td
+(demonstrated clearly without claiming a full production deployment.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(BEST SHORT SUMMARY) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(If you need a short version:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> The experiment combines real cryptographic execution, real SQLite persistence, and real) Tj
+0 -14 Td
+(local blockchain audit with carefully labeled simulated components for TEE, SSI / VC / ZKP,) Tj
+0 -14 Td
+(and PRE-level orchestration.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(WHY THIS IS STILL DEFENSIBLE) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This approach is defensible because:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(- the real security-critical crypto path is not mocked) Tj
+0 -14 Td
+(- the system records persistent evidence) Tj
+0 -14 Td
+(- the audit trail is inspectable) Tj
+0 -14 Td
+(- the simulated parts are clearly labeled rather than hidden) Tj
+0 -14 Td
+(- the prototype demonstrates the paper's main workflow without overstating implementation) Tj
+0 -14 Td
+(  completeness) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(FINAL SUMMARY) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(> Our experiment was conducted as a hybrid prototype. The end-to-end demo uses real) Tj
+0 -14 Td
+(cryptographic operations, real database-backed evidence, and a real local blockchain audit) Tj
+0 -14 Td
+(path. At the same time, more infrastructure-heavy paper components such as full SSI / VC /) Tj
+0 -14 Td
+(ZKP, hardware TEE, and formal PRE are represented through explicit simulated or proxy-) Tj
+0 -14 Td
+(modeled layers so the system remains reproducible, explainable, and suitable for academic) Tj
+0 -14 Td
+(demonstration.) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 16 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Type /Pages /Count 7 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] >>
+endobj
+17 0 obj
+<< /Type /Catalog /Pages 16 0 R >>
+endobj
+18 0 obj
+<< /Title (EXPERIMENT_REAL_VS_SIM_GUIDE.pdf) /Producer (OpenAI Codex PDF Writer) >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002163 00000 n 
+0000002290 00000 n 
+0000004060 00000 n 
+0000004187 00000 n 
+0000006151 00000 n 
+0000006278 00000 n 
+0000008476 00000 n 
+0000008603 00000 n 
+0000010780 00000 n 
+0000010909 00000 n 
+0000013127 00000 n 
+0000013256 00000 n 
+0000015059 00000 n 
+0000015188 00000 n 
+0000015285 00000 n 
+0000015336 00000 n 
+trailer
+<< /Size 19 /Root 17 0 R /Info 18 0 R >>
+startxref
+15436
+%%EOF

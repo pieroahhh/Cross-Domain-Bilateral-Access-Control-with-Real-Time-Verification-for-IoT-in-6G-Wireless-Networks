@@ -1,7 +1,7 @@
 """
 Proposed cross-domain prototype workflow benchmark.
 
-This script measures the proposed PRE-like proxy workload and, when available,
+measures the proposed PRE-like proxy workload and, when available,
 the local Ganache access workflow. It is a prototype feasibility result,
 separate from formula-based reference-scheme comparison.
 """

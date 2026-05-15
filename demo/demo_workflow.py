@@ -10,15 +10,24 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import os
+
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.ec import ECDH
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from nacl import bindings, utils
 
 
 ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUTPUT_DIR = ROOT_DIR / "demo_result" / "functional"
+
+ROLE_SPECIALTIES = {
+    "authorized_researcher": "research",
+    "cardiology_specialist": "cardiology",
+    "emergency_physician": "emergency",
+    "visiting_consultant": "general",
+}
 
 
 def b64encode(data):
@@ -67,16 +76,17 @@ def generate_demo_keys():
         "device_key": ec.generate_private_key(ec.SECP256R1()),
         "edge_key": ec.generate_private_key(ec.SECP256R1()),
         "receiver_key": ec.generate_private_key(ec.SECP256R1()),
-        "data_key": AESGCM.generate_key(bit_length=256),
+        "data_key": os.urandom(32),
     }
 
 
 def encrypt_iot_data(input_bytes, device_key, data_key, policy):
-    payload_nonce = AESGCM.generate_key(bit_length=128)[:12]
-    ciphertext = AESGCM(data_key).encrypt(
-        payload_nonce,
+    payload_nonce = utils.random(bindings.crypto_aead_xchacha20poly1305_ietf_NPUBBYTES)
+    ciphertext = bindings.crypto_aead_xchacha20poly1305_ietf_encrypt(
         input_bytes,
         canonical_json_bytes(policy),
+        payload_nonce,
+        data_key,
     )
 
     request = {
@@ -96,17 +106,61 @@ def encrypt_iot_data(input_bytes, device_key, data_key, policy):
     }
 
 
-def edge_authorize(ciphertext_package, edge_key):
+def evaluate_policy(policy, requester_context):
+    allowed_domains = policy.get("allowed_domains")
+    allowed_roles = policy.get("allowed_roles")
+    allowed_domain = policy.get("allowed_domain")
+    allowed_role = policy.get("allowed_role")
+    required_specialty = policy.get("required_specialty")
+
+    requester_domain = requester_context.get("requester_domain")
+    requester_role = requester_context.get("requester_role")
+    requester_specialty = requester_context.get("requester_specialty")
+    if not requester_specialty and requester_role:
+        requester_specialty = ROLE_SPECIALTIES.get(requester_role)
+
+    reasons = []
+    if allowed_domains and requester_domain not in allowed_domains:
+        reasons.append("requester domain is not in the allowed domain set")
+    elif allowed_domain and requester_domain != allowed_domain:
+        reasons.append("requester domain does not match the allowed domain")
+
+    if allowed_roles and requester_role not in allowed_roles:
+        reasons.append("requester role is not in the allowed role set")
+    elif allowed_role and requester_role != allowed_role:
+        reasons.append("requester role does not match the allowed role")
+
+    if required_specialty and requester_specialty not in (required_specialty, "research"):
+        reasons.append("requester specialty does not satisfy the required specialty")
+
+    return {
+        "authorized": not reasons,
+        "decision": "allow" if not reasons else "deny",
+        "reasons": reasons or ["request satisfies simplified bilateral policy"],
+    }
+
+
+def edge_authorize(ciphertext_package, edge_key, requester_context=None):
     device_public_key = load_public_key(ciphertext_package["device_public_key_pem"])
     request = ciphertext_package["request"]
     signature = b64decode(ciphertext_package["request_signature"])
     device_public_key.verify(signature, canonical_json_bytes(request), ec.ECDSA(hashes.SHA256()))
 
-    authorization = {
+    decision = {
         "authorized": True,
-        "ciphertext_sha256": request["ciphertext_sha256"],
         "decision": "allow",
+        "reasons": ["request signature verified; no requester context supplied"],
+    }
+    if requester_context is not None:
+        decision = evaluate_policy(request["policy"], requester_context)
+
+    authorization = {
+        "authorized": decision["authorized"],
+        "ciphertext_sha256": request["ciphertext_sha256"],
+        "decision": decision["decision"],
         "policy": request["policy"],
+        "decision_reasons": decision["reasons"],
+        "requester_context": requester_context,
         "verified_request_signature": True,
         "workflow": "edge_authorization",
     }
@@ -140,16 +194,21 @@ def cross_domain_wrap_data_key(data_key, authorization_package, receiver_public_
         receiver_public_key,
         b"demo-cross-domain-key-wrap",
     )
-    wrap_nonce = AESGCM.generate_key(bit_length=128)[:12]
+    wrap_nonce = utils.random(bindings.crypto_aead_xchacha20poly1305_ietf_NPUBBYTES)
     aad = canonical_json_bytes(authorization)
-    wrapped_key = AESGCM(wrap_key).encrypt(wrap_nonce, data_key, aad)
+    wrapped_key = bindings.crypto_aead_xchacha20poly1305_ietf_encrypt(
+        data_key,
+        aad,
+        wrap_nonce,
+        wrap_key,
+    )
 
     return {
         "authorization": authorization,
         "proxy_ephemeral_public_key_pem": public_key_pem(proxy_ephemeral_key.public_key()),
         "wrap_nonce": b64encode(wrap_nonce),
         "wrapped_data_key": b64encode(wrapped_key),
-        "wrap_source": "ecdh_hkdf_aesgcm_demo_pre_like_key_wrap",
+        "wrap_source": "ecdh_hkdf_xchacha20poly1305_demo_pre_like_key_wrap",
     }
 
 
@@ -161,15 +220,17 @@ def receiver_decrypt(ciphertext_package, wrapped_key_package, receiver_key):
         b"demo-cross-domain-key-wrap",
     )
     authorization = wrapped_key_package["authorization"]
-    data_key = AESGCM(wrap_key).decrypt(
-        b64decode(wrapped_key_package["wrap_nonce"]),
+    data_key = bindings.crypto_aead_xchacha20poly1305_ietf_decrypt(
         b64decode(wrapped_key_package["wrapped_data_key"]),
         canonical_json_bytes(authorization),
+        b64decode(wrapped_key_package["wrap_nonce"]),
+        wrap_key,
     )
-    return AESGCM(data_key).decrypt(
-        b64decode(ciphertext_package["payload_nonce"]),
+    return bindings.crypto_aead_xchacha20poly1305_ietf_decrypt(
         b64decode(ciphertext_package["ciphertext"]),
         canonical_json_bytes(authorization["policy"]),
+        b64decode(ciphertext_package["payload_nonce"]),
+        data_key,
     )
 
 
@@ -208,7 +269,7 @@ def run_demo(input_path, output_dir):
     phase_rows.append(
         {
             "phase": "Encryption",
-            "operation": "Encrypt input with AES-GCM and sign request with ECDSA",
+            "operation": "Encrypt input with XChaCha20-Poly1305 and sign request with ECDSA",
             "time_ms": timings["encryption_ms"],
             "real_or_proxy": "real cryptography",
         }
@@ -236,7 +297,7 @@ def run_demo(input_path, output_dir):
     phase_rows.append(
         {
             "phase": "Cross-Domain Key Wrap",
-            "operation": "Wrap data key for receiver using ECDH, HKDF, and AES-GCM",
+            "operation": "Wrap data key for receiver using ECDH, HKDF, and XChaCha20-Poly1305",
             "time_ms": timings["cross_domain_wrap_ms"],
             "real_or_proxy": "PRE-like real primitive demo",
         }
@@ -252,7 +313,7 @@ def run_demo(input_path, output_dir):
     phase_rows.append(
         {
             "phase": "Decryption",
-            "operation": "Unwrap data key and decrypt recovered output with AES-GCM",
+            "operation": "Unwrap data key and decrypt recovered output with XChaCha20-Poly1305",
             "time_ms": timings["decryption_ms"],
             "real_or_proxy": "real cryptography",
         }
@@ -277,11 +338,11 @@ def run_demo(input_path, output_dir):
         "match": True,
         "phase_table": phase_rows,
         "operation_sources": {
-            "key_generation": "SECP256R1_ECC_keys_and_AES256_data_key_real_cryptography",
-            "payload_encryption": "AESGCM_real_cryptography",
+            "key_generation": "SECP256R1_ECC_keys_and_256bit_symmetric_data_key_real_cryptography",
+            "payload_encryption": "XChaCha20Poly1305_real_cryptography",
             "device_request_signature": "ECDSA_SECP256R1_real_cryptography",
             "edge_authorization_signature": "ECDSA_SECP256R1_real_cryptography",
-            "cross_domain_key_wrap": "ECDH_HKDF_AESGCM_real_cryptography",
+            "cross_domain_key_wrap": "ECDH_HKDF_XChaCha20Poly1305_real_cryptography",
             "audit_record": "local_json_record_not_blockchain_consensus",
         },
         "limitations": [

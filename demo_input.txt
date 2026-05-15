@@ -1,0 +1,19 @@
+
+"stroke_consultant_allowed": {
+    "label": "Authorized AR: Stroke Consultant",
+    "requester_name": "Dr. Preecha Neuro",
+    "requester_domain": "Hospital_B",
+    "requester_role": "emergency_physician",
+    "expected_outcome": "allow",
+    "recommended_case": "stroke",
+},
+
+
+"cardio_backup_allowed": {
+    "label": "Authorized AR: Cardiology Backup",
+    "requester_name": "Dr. Anya Heart",
+    "requester_domain": "Hospital_B",
+    "requester_role": "cardiology_specialist",
+    "expected_outcome": "allow",
+    "recommended_case": "cardiology",
+},
